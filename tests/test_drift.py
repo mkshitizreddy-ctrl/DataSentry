@@ -323,6 +323,11 @@ def test_benjamini_hochberg_keeps_order_and_never_reverses_ranks():
     assert len(_benjamini_hochberg([])) == 0
 
 
+def test_benjamini_hochberg_counts_nan_as_no_evidence():
+    adjusted = _benjamini_hochberg([float("nan"), 0.01])
+    assert adjusted == pytest.approx([1.0, 0.02])
+
+
 def test_correction_removes_false_alarms_but_keeps_real_drift(wide_tables):
     plain = DriftDetector(*wide_tables).detect()
     corrected = DriftDetector(*wide_tables, correction="bh").detect()

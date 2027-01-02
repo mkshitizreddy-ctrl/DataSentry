@@ -57,7 +57,8 @@ def _group_rare_categories(counts: pd.DataFrame) -> pd.DataFrame:
 
 def _benjamini_hochberg(p_values: List[float]) -> np.ndarray:
     """Return Benjamini-Hochberg adjusted p-values in the original order."""
-    p = np.asarray(p_values, dtype=float)
+    # A test that gives NaN is no evidence of drift, so count it as 1.
+    p = np.nan_to_num(np.asarray(p_values, dtype=float), nan=1.0)
     n = len(p)
     order = np.argsort(p)
     scaled = p[order] * n / np.arange(1, n + 1)
